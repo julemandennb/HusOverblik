@@ -100,6 +100,9 @@ namespace HusOverblik.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Uuid")
+                        .IsUnique();
+
                     b.ToTable("Households");
                 });
 
@@ -118,15 +121,12 @@ namespace HusOverblik.Migrations
                     b.Property<int>("HouseholdId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("RoleID")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<int>("Role")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
                     b.HasIndex("HouseholdId");
-
-                    b.HasIndex("RoleID");
 
                     b.HasIndex("ApplicationUserId", "HouseholdId")
                         .IsUnique();
@@ -301,17 +301,9 @@ namespace HusOverblik.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", "Role")
-                        .WithMany()
-                        .HasForeignKey("RoleID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("ApplicationUser");
 
                     b.Navigation("Household");
-
-                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

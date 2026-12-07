@@ -19,27 +19,36 @@ namespace HusOverblik.Data
 
         private void PivotSetUp(ModelBuilder builder)
         {
+            builder.Entity<Household>()
+            .HasIndex(x => x.Uuid)
+            .IsUnique();
+
+
             builder.Entity<HouseholdMember>(entity =>
             {
                 entity.HasKey(dp => dp.Id);
 
                 entity.HasOne(dp => dp.Household)
                     .WithMany(h => h.Members)
-                    .HasForeignKey(dp => dp.HouseholdId);
+                    .HasForeignKey(dp => dp.HouseholdId)
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.HasOne(dp => dp.ApplicationUser)
                     .WithMany(u => u.HouseholdMembers)
-                    .HasForeignKey(dp => dp.ApplicationUserId);
+                    .HasForeignKey(dp => dp.ApplicationUserId)
+                     .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasOne(dp => dp.Role)
-                .WithMany()
-                .HasForeignKey(dp => dp.RoleID);
+                entity.Property(x => x.Role)
+                .HasConversion<int>()
+                .IsRequired();
 
                 entity.HasIndex(dp => new
                 {
                     dp.ApplicationUserId,
                     dp.HouseholdId
                 }).IsUnique();
+
+                entity.HasIndex(x => x.HouseholdId);
             });
         }
     }

@@ -2,6 +2,7 @@ using HusOverblik.Client.Pages;
 using HusOverblik.Components;
 using HusOverblik.Components.Account;
 using HusOverblik.Data;
+using HusOverblik.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -51,7 +52,12 @@ namespace HusOverblik
                 .AddSignInManager()
                 .AddDefaultTokenProviders();
 
-            builder.Services.AddSingleton<IEmailSender<ApplicationUser>, IdentityNoOpEmailSender>();
+            builder.Services.Configure<SmtpSettings>(
+                builder.Configuration.GetSection("Smtp"));
+
+            builder.Services.AddTransient<
+                IEmailSender<ApplicationUser>,
+                SmtpEmailSender>();
 
             builder.Services.AddControllers();
             builder.Services.AddHttpClient();

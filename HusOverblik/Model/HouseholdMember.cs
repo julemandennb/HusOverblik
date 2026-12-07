@@ -1,4 +1,5 @@
 ﻿using HusOverblik.Data;
+using HusOverblik.Enum;
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 
@@ -19,11 +20,7 @@ namespace HusOverblik.Model
 
         public Household? Household { get; set; }
 
-
-        [Required]
-        public string RoleID { get; set; } = string.Empty;
-
-        public IdentityRole? Role { get; set; }
+        public HouseholdRole Role { get; set; } = HouseholdRole.Member;
 
     }
 }

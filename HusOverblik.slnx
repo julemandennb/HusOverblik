@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="../../../../Downloads/README.md" />
+    <File Path=".env" />
     <File Path="docker-compose.yml" />
   </Folder>
   <Project Path="HusOverblik.Client/HusOverblik.Client.csproj" />
