@@ -17,7 +17,7 @@ namespace HusOverblik.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -95,6 +95,16 @@ namespace HusOverblik.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
                     b.Property<Guid>("Uuid")
                         .HasColumnType("uuid");
 
@@ -132,6 +142,58 @@ namespace HusOverblik.Migrations
                         .IsUnique();
 
                     b.ToTable("HouseholdMembers");
+                });
+
+            modelBuilder.Entity("HusOverblik.Model.TemperatureType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<Guid>("Uuid")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TemperatureTypes");
+                });
+
+            modelBuilder.Entity("HusOverblik.Model.Zoner", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("HouseholdId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<int>("TemperatureTypeId")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("Uuid")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HouseholdId");
+
+                    b.HasIndex("TemperatureTypeId");
+
+                    b.ToTable("Zoners");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -306,6 +368,25 @@ namespace HusOverblik.Migrations
                     b.Navigation("Household");
                 });
 
+            modelBuilder.Entity("HusOverblik.Model.Zoner", b =>
+                {
+                    b.HasOne("HusOverblik.Model.Household", "Household")
+                        .WithMany("Zoners")
+                        .HasForeignKey("HouseholdId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("HusOverblik.Model.TemperatureType", "TemperatureType")
+                        .WithMany("Zoners")
+                        .HasForeignKey("TemperatureTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Household");
+
+                    b.Navigation("TemperatureType");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -416,6 +497,13 @@ namespace HusOverblik.Migrations
             modelBuilder.Entity("HusOverblik.Model.Household", b =>
                 {
                     b.Navigation("Members");
+
+                    b.Navigation("Zoners");
+                });
+
+            modelBuilder.Entity("HusOverblik.Model.TemperatureType", b =>
+                {
+                    b.Navigation("Zoners");
                 });
 #pragma warning restore 612, 618
         }

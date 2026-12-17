@@ -10,6 +10,11 @@ namespace HusOverblik.Data
 
         public DbSet<HouseholdMember> HouseholdMembers { get; set; }
 
+
+        public DbSet<TemperatureType> TemperatureTypes { get; set; }
+
+        public DbSet<Zoner> Zoners { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
