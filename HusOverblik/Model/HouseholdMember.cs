@@ -1,15 +1,12 @@
 ﻿using HusOverblik.Data;
-using HusOverblik.Enum;
-using Microsoft.AspNetCore.Identity;
+using HusOverblik.Shared.Enum;
 using System.ComponentModel.DataAnnotations;
 
 
 namespace HusOverblik.Model
 {
-    public class HouseholdMember
+    public class HouseholdMember:BaseEntity
     {
-        public int Id { get; set; }
-
         [Required]
         public string ApplicationUserId { get; set; } = string.Empty;
 

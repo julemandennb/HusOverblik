@@ -3,6 +3,7 @@ using HusOverblik.Components;
 using HusOverblik.Components.Account;
 using HusOverblik.Data;
 using HusOverblik.Services;
+using HusOverblik.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -23,8 +24,8 @@ namespace HusOverblik
                 .AddAuthenticationStateSerialization();
 
             builder.Services.AddCascadingAuthenticationState();
-            builder.Services.AddScoped<IdentityRedirectManager>();
-            builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
+            
+            SetUpScoped(builder);
 
             builder.Services.AddAuthentication(options =>
                 {
@@ -115,6 +116,17 @@ namespace HusOverblik
             await SeedAdminAsync(app, adminEmail, adminPassword);
 
             await app.RunAsync();
+        }
+
+        private static void SetUpScoped(WebApplicationBuilder builder)
+        {
+            builder.Services.AddScoped<IdentityRedirectManager>();
+            builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
+
+            builder.Services.AddScoped<IHouseholdService, HouseholdService>();
+            builder.Services.AddScoped<IHouseholdMemberService, HouseholdMemberService>();
+            builder.Services.AddScoped<ITemperatureTypesService, TemperatureTypesService>();
+            builder.Services.AddScoped<IZonerService, ZonerService>();
         }
 
         private static async Task SeedRolesAsync(WebApplication app)

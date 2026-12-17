@@ -5,5 +5,6 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Project Path="HusOverblik.Client/HusOverblik.Client.csproj" />
+  <Project Path="HusOverblik.Shared/HusOverblik.Shared.csproj" Id="e17cf9b3-27e1-4f1b-b355-487912aba79b" />
   <Project Path="HusOverblik/HusOverblik.csproj" />
 </Solution>

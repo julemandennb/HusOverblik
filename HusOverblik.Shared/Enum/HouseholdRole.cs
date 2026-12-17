@@ -1,4 +1,4 @@
-﻿namespace HusOverblik.Enum
+﻿namespace HusOverblik.Shared.Enum
 {
     public enum HouseholdRole
     {
